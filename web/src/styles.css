@@ -62,3 +62,28 @@ button.btn:disabled { opacity: 0.6; cursor: not-allowed; }
   margin-top: auto; background: none; border: 1px solid var(--border);
   color: var(--text); padding: 8px; border-radius: 8px; cursor: pointer;
 }
+/* api keys page */
+.muted { color: var(--muted); }
+.row { display: flex; gap: 10px; margin-top: 12px; }
+.inline-form { flex-direction: row; gap: 10px; margin: 20px 0 8px; }
+.inline-form input { flex: 1; }
+
+.key-reveal {
+  background: #12201a; border: 1px solid #245c3f; border-radius: 10px;
+  padding: 16px; margin: 20px 0;
+}
+.key-reveal code {
+  display: block; word-break: break-all; background: var(--bg);
+  padding: 10px; border-radius: 8px; margin-top: 8px;
+}
+
+table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 500; font-size: 0.85rem; }
+tr.revoked td { opacity: 0.5; }
+
+button.ghost {
+  background: none; border: 1px solid var(--border); color: var(--text);
+  padding: 8px 12px; border-radius: 8px; cursor: pointer;
+}
+button.ghost.danger { color: #ff6b6b; border-color: #5a2327; }

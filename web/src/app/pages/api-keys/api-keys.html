@@ -1,2 +1,70 @@
 <h1>API Keys</h1>
-<p>Key management comes after the backend API-key step.</p>
+<p class="muted">Use these keys in the EvalForge SDK to send traces from your apps.</p>
+
+@if (newKey(); as created) {
+  <div class="key-reveal">
+    <strong>Your new key: "{{ created.name }}"</strong>
+    <p>Copy it now. For security, you will not be able to see it again.</p>
+    <code>{{ created.key }}</code>
+    <div class="row">
+      <button class="btn" type="button" (click)="copy()">
+        {{ copied() ? 'Copied!' : 'Copy key' }}
+      </button>
+      <button class="ghost" type="button" (click)="dismiss()">I saved it</button>
+    </div>
+  </div>
+}
+
+<form [formGroup]="form" (ngSubmit)="create()" class="inline-form" novalidate>
+  <input
+    type="text"
+    formControlName="name"
+    placeholder="Key name, e.g. production-chatbot"
+    maxlength="60"
+  />
+  <button class="btn" type="submit" [disabled]="creating()">
+    {{ creating() ? 'Creating...' : 'Create key' }}
+  </button>
+</form>
+@if (form.controls.name.touched && form.controls.name.invalid) {
+  <p class="field-error">Give the key a name (up to 60 characters).</p>
+}
+
+@if (error()) {
+  <p class="form-error">{{ error() }}</p>
+}
+
+@if (loading()) {
+  <p class="muted">Loading...</p>
+} @else if (keys().length === 0) {
+  <p class="muted">No keys yet. Create your first one above.</p>
+} @else {
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Key</th>
+        <th>Created</th>
+        <th>Last used</th>
+        <th>Status</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (k of keys(); track k._id) {
+        <tr [class.revoked]="k.revoked">
+          <td>{{ k.name }}</td>
+          <td><code>{{ k.prefix }}...</code></td>
+          <td>{{ k.createdAt | date: 'mediumDate' }}</td>
+          <td>{{ k.lastUsedAt ? (k.lastUsedAt | date: 'medium') : 'Never' }}</td>
+          <td>{{ k.revoked ? 'Revoked' : 'Active' }}</td>
+          <td>
+            @if (!k.revoked) {
+              <button class="ghost danger" type="button" (click)="revoke(k)">Revoke</button>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
