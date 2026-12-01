@@ -43,3 +43,22 @@ pre { background: var(--panel); border: 1px solid var(--border); padding: 12px; 
   padding: 20px; display: flex; flex-direction: column; gap: 14px;
 }
 .content { padding: 32px; }
+/* forms */
+.auth-card { max-width: 380px; margin: 0 auto; }
+form { display: flex; flex-direction: column; gap: 10px; }
+label { display: flex; flex-direction: column; gap: 6px; color: var(--muted); font-size: 0.9rem; }
+input {
+  background: var(--panel); border: 1px solid var(--border); color: var(--text);
+  padding: 10px 12px; border-radius: 8px; font-size: 1rem;
+}
+input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+button.btn { border: 0; cursor: pointer; font-size: 1rem; margin-top: 6px; }
+button.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.field-error, .form-error { color: #ff6b6b; font-size: 0.85rem; margin: 0; }
+.form-error { background: #2a1517; border: 1px solid #5a2327; padding: 8px 12px; border-radius: 8px; }
+.hint { color: var(--muted); margin-top: 18px; }
+.hint a { color: var(--accent); }
+.link-btn {
+  margin-top: auto; background: none; border: 1px solid var(--border);
+  color: var(--text); padding: 8px; border-radius: 8px; cursor: pointer;
+}

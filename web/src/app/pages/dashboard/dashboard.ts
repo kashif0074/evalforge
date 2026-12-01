@@ -10,11 +10,16 @@ import { JsonPipe } from '@angular/common';
 export class Dashboard {
   private http = inject(HttpClient);
   health = signal<unknown>('loading...');
+  me = signal<unknown>('loading...');
 
   constructor() {
     this.http.get('/api/health').subscribe({
       next: (res) => this.health.set(res),
-      error: (err) => this.health.set('API unreachable (status ' + err.status + ')'),
+      error: (e) => this.health.set('error ' + e.status),
+    });
+    this.http.get('/api/auth/me').subscribe({
+      next: (res) => this.me.set(res),
+      error: (e) => this.me.set('error ' + e.status),
     });
   }
 }
