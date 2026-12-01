@@ -1,0 +1,44 @@
+<h1>Security</h1>
+<h3>Two-factor authentication</h3>
+
+@if (error()) {
+  <p class="form-error">{{ error() }}</p>
+}
+@if (message()) {
+  <p class="form-ok">{{ message() }}</p>
+}
+
+@if (enabled() === null) {
+  <p class="muted">Loading...</p>
+} @else if (enabled()) {
+  <p>Status: <strong>On</strong>. You need a code from your app every time you sign in.</p>
+
+  <form [formGroup]="form" (ngSubmit)="disable()" class="inline-form" novalidate>
+    <input type="text" formControlName="otp" inputmode="numeric" maxlength="6" placeholder="6-digit code" />
+    <button class="ghost danger" type="submit" [disabled]="busy()">Turn off</button>
+  </form>
+  @if (form.controls.otp.touched && form.controls.otp.invalid) {
+    <p class="field-error">Enter the 6-digit code to turn it off.</p>
+  }
+} @else if (!qrCode()) {
+  <p>Status: <strong>Off</strong>. Add a second step to protect your account.</p>
+  <button class="btn" type="button" (click)="startSetup()" [disabled]="busy()">
+    {{ busy() ? 'Preparing...' : 'Set up 2FA' }}
+  </button>
+} @else {
+  <ol class="steps">
+    <li>Open an authenticator app (Google Authenticator, Microsoft Authenticator, or Authy).</li>
+    <li>Scan this QR code.</li>
+    <li>Enter the 6-digit code the app shows.</li>
+  </ol>
+
+  <img class="qr" [src]="qrCode()" alt="QR code for your authenticator app" width="220" height="220" />
+
+  <form [formGroup]="form" (ngSubmit)="enable()" class="inline-form" novalidate>
+    <input type="text" formControlName="otp" inputmode="numeric" maxlength="6" placeholder="6-digit code" />
+    <button class="btn" type="submit" [disabled]="busy()">Confirm and turn on</button>
+  </form>
+  @if (form.controls.otp.touched && form.controls.otp.invalid) {
+    <p class="field-error">Enter the 6-digit code.</p>
+  }
+}

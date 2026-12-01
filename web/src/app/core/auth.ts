@@ -33,9 +33,13 @@ export class Auth {
       .pipe(tap((res) => this.setTokens(res)));
   }
 
-  login(email: string, password: string) {
+  login(email: string, password: string, otp?: string) {
     return this.http
-      .post<TokenResponse>('/api/auth/login', { email, password })
+      .post<TokenResponse>('/api/auth/login', {
+        email,
+        password,
+        ...(otp ? { otp } : {}),
+      })
       .pipe(tap((res) => this.setTokens(res)));
   }
 

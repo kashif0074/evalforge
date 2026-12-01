@@ -87,3 +87,9 @@ button.ghost {
   padding: 8px 12px; border-radius: 8px; cursor: pointer;
 }
 button.ghost.danger { color: #ff6b6b; border-color: #5a2327; }
+.qr { display: block; background: #fff; padding: 10px; border-radius: 10px; margin: 16px 0; }
+.steps { color: var(--muted); line-height: 1.7; padding-left: 20px; }
+.form-ok {
+  color: #5fd38d; background: #12201a; border: 1px solid #245c3f;
+  padding: 8px 12px; border-radius: 8px; margin: 0 0 12px;
+}

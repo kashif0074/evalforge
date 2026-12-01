@@ -66,4 +66,8 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/not-found/not-found').then((m) => m.NotFound),
   },
+  {
+  path: 'security',
+  loadComponent: () => import('./pages/security/security').then((m) => m.Security),
+},
 ];
