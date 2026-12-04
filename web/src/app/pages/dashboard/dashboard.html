@@ -1,7 +1,120 @@
-<h1>Dashboard</h1>
+<div class="page-head">
+  <h1>Dashboard</h1>
+  <div class="row">
+    @for (r of ranges; track r) {
+      <button type="button" class="ghost" [class.on]="days() === r" (click)="setDays(r)">
+        Last {{ r }} days
+      </button>
+    }
+    <button type="button" class="ghost" (click)="reload()" [disabled]="loading()">Refresh</button>
+  </div>
+</div>
 
-<h3>You are logged in as</h3>
-<pre>{{ me() | json }}</pre>
+@if (error()) {
+  <p class="form-error">{{ error() }}</p>
+}
 
-<h3>API status</h3>
-<pre>{{ health() | json }}</pre>
+@if (loading() && !summary()) {
+  <p class="muted">Loading...</p>
+} @else if (summary(); as s) {
+  @if (s.calls === 0 && !errorsOnly()) {
+    <div class="empty">
+      <h3>No events yet</h3>
+      <p class="muted">
+        Create an API key on the API Keys page, then send events to
+        <code>POST /v1/ingest/events</code> with the <code>x-api-key</code> header.
+      </p>
+    </div>
+  } @else {
+    <div class="cards">
+      <div class="card"><span>Calls</span><strong>{{ s.calls | number }}</strong></div>
+      <div class="card">
+        <span>Error rate</span>
+        <strong [class.bad]="s.errorRate > 0.1">{{ s.errorRate | percent: '1.0-1' }}</strong>
+        <small>{{ s.errors | number }} errors</small>
+      </div>
+      <div class="card"><span>Tokens</span><strong>{{ totalTokens() | number }}</strong></div>
+      <div class="card">
+        <span>Cost</span>
+        <strong>{{ s.costUsd | currency: 'USD' : 'symbol' : '1.2-4' }}</strong>
+      </div>
+      <div class="card">
+        <span>Avg latency</span><strong>{{ s.avgLatencyMs | number }} ms</strong>
+      </div>
+      <div class="card">
+        <span>p95 latency</span><strong>{{ s.p95LatencyMs | number }} ms</strong>
+        <small>approximate</small>
+      </div>
+    </div>
+
+    <h3>By model</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th><th>Calls</th><th>Errors</th><th>Tokens</th><th>Cost</th><th>Avg latency</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (m of s.byModel; track m.model) {
+            <tr>
+              <td><code>{{ m.model }}</code></td>
+              <td>{{ m.calls | number }}</td>
+              <td>{{ m.errors | number }}</td>
+              <td>{{ m.tokens | number }}</td>
+              <td>{{ m.costUsd | currency: 'USD' : 'symbol' : '1.2-4' }}</td>
+              <td>{{ m.avgLatencyMs | number }} ms</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  <div class="page-head">
+    <h3>Recent events</h3>
+    <label class="check">
+      <input type="checkbox" [checked]="errorsOnly()" (change)="toggleErrors()" />
+      Errors only
+    </label>
+  </div>
+
+  @if (events().length === 0) {
+    <p class="muted">No events to show.</p>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th><th>Name</th><th>Model</th><th>Tokens</th><th>Latency</th><th>Cost</th><th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (e of events(); track e._id) {
+            <tr>
+              <td>{{ e.startedAt | date: 'medium' }}</td>
+              <td>{{ e.name }}</td>
+              <td><code>{{ e.llmModel ?? '-' }}</code></td>
+              <td>{{ e.promptTokens + e.completionTokens | number }}</td>
+              <td>{{ e.latencyMs | number }} ms</td>
+              <td>
+                {{ e.costUsd != null ? (e.costUsd | currency: 'USD' : 'symbol' : '1.4-4') : '-' }}
+              </td>
+              <td>
+                <span class="badge" [class.err]="e.status === 'error'" [title]="e.error ?? ''">
+                  {{ e.status }}
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    @if (nextBefore()) {
+      <button type="button" class="ghost" (click)="loadMore()" [disabled]="loadingMore()">
+        {{ loadingMore() ? 'Loading...' : 'Load more' }}
+      </button>
+    }
+  }
+}
