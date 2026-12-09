@@ -11,6 +11,7 @@ import { UsersModule } from './users/users.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { ApiKeysModule } from './api-keys/api-keys.module.js';
 import { EventsModule } from './events/events.module.js';
+import { DatasetsModule } from './datasets/datasets.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -46,6 +47,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     ApiKeysModule,
 
     EventsModule,
+
+    DatasetsModule,
   ],
   controllers: [AppController, HealthController],
   providers: [AppService],

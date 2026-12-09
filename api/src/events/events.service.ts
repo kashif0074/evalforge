@@ -4,11 +4,22 @@ import type { Model } from 'mongoose';
 import { TraceEvent, type TraceEventDocument } from './trace-event.schema.js';
 import type { EventDto } from './dto/ingest.dto.js';
 import type { ListQueryDto } from './dto/query.dto.js';
+import { LiveService } from './live.service.js';
+
 @Injectable()
 export class EventsService {
-  constructor(@InjectModel(TraceEvent.name) private model: Model<TraceEventDocument>) {}
+  constructor(
+    @InjectModel(TraceEvent.name) private model: Model<TraceEventDocument>,
+    private live: LiveService,
+  ) {}
 
   async ingest(ownerId: string, events: EventDto[]) {
+    const result = await this.store(ownerId, events);
+    if (result.accepted > 0) this.live.publish(ownerId, result.accepted);
+    return result;
+  }
+
+  private async store(ownerId: string, events: EventDto[]) {
     const docs = events.map(({ model, startedAt, ...rest }) => ({
       ...rest,
       llmModel: model,
@@ -72,7 +83,6 @@ export class EventsService {
         },
       },
     ]);
-
     const byModel = await this.model.aggregate([
       match,
       {

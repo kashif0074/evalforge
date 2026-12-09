@@ -108,3 +108,12 @@ button.ghost.on { border-color: var(--accent); color: var(--accent); }
 .empty { background: var(--panel); border: 1px dashed var(--border); border-radius: 10px; padding: 24px; margin: 16px 0; }
 .check { display: flex; flex-direction: row; align-items: center; gap: 8px; color: var(--muted); }
 .check input { width: auto; }
+
+.live { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 0.85rem; margin-right: 6px; }
+.live i { width: 8px; height: 8px; border-radius: 50%; background: #8a8f9c; }
+.live.on { color: #5fd38d; }
+.live.on i { background: #5fd38d; box-shadow: 0 0 0 0 rgba(95, 211, 141, 0.6); animation: pulse 2s infinite; }
+@keyframes pulse {
+  70% { box-shadow: 0 0 0 7px rgba(95, 211, 141, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(95, 211, 141, 0); }
+}

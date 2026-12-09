@@ -1,6 +1,9 @@
 <div class="page-head">
   <h1>Dashboard</h1>
   <div class="row">
+    <span class="live" [class.on]="live() === 'live'">
+      <i></i>{{ live() === 'live' ? 'Live' : live() === 'connecting' ? 'Connecting...' : 'Reconnecting...' }}
+    </span>
     @for (r of ranges; track r) {
       <button type="button" class="ghost" [class.on]="days() === r" (click)="setDays(r)">
         Last {{ r }} days
