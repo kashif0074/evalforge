@@ -57,6 +57,11 @@ export const routes: Routes = [
         component: DatasetsPage,
       },
       {
+        path: 'runs',
+        loadComponent: () =>
+          import('./pages/runs/runs').then((m) => m.RunsPage),
+      },
+      {
         path: 'api-keys',
         loadComponent: () =>
           import('./pages/api-keys/api-keys').then(
