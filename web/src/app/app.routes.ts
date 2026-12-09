@@ -1,6 +1,7 @@
 
 import { Routes } from '@angular/router';
 import { authGuard, guestGuard } from './core/auth.guard';
+import { DatasetsPage } from './pages/datasets/datasets';
 
 export const routes: Routes = [
   {
@@ -50,6 +51,10 @@ export const routes: Routes = [
           import('./pages/dashboard/dashboard').then(
             (m) => m.Dashboard
           ),
+      },
+      {
+        path: 'datasets',
+        component: DatasetsPage,
       },
       {
         path: 'api-keys',
